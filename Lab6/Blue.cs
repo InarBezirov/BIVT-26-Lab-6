@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -53,7 +52,8 @@ namespace Lab6
 
             // code here
             string[] words = text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            List<string> lines = new List<string>();
+            string[] lines = new string[words.Length];
+            int count = 0;
             StringBuilder line = new StringBuilder();
 
             for (int i = 0; i < words.Length; i++)
@@ -68,16 +68,20 @@ namespace Lab6
                 }
                 else
                 {
-                    lines.Add(line.ToString());
+                    lines[count] = line.ToString();
+                    count++;
                     line.Clear();
                     line.Append(words[i]);
                 }
             }
 
             if (line.Length > 0)
-                lines.Add(line.ToString());
+            {
+                lines[count] = line.ToString();
+                count++;
+            }
 
-            answer = lines.ToArray();
+            answer = lines.Take(count).ToArray();
             // end
 
             return answer;
